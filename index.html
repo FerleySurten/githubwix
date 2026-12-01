@@ -1,225 +1,106 @@
-l<!DOCTYPE html>
+html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fridge Cigs | Rare & Limited Edition 12-Pack Monster Energy Cases UK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Cigs | Rare 12-Pack Energy Drink Cases UK</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
-      --bg-matte: #0A0A0A;
-      --bg-charcoal: #121212;
-      --bg-navy: #0B111A;
-      --card-bg: #16181D;
-      --border-subtle: #262A34;
       --neon-cyan: #00F0FF;
       --neon-orange: #FF5500;
-      --neon-green: #39FF14;
-      --vice-pink: #FF2A85;
-      --text-primary: #F5F7FA;
+      --bg-matte: #0A0A0A;
+      --card-bg: #16181D;
+      --text-main: #FFFFFF;
       --text-muted: #9BA3B0;
+      --border-subtle: #262A34;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-matte);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
     }
 
-    h1, h2, h3, .brand-font {
-      font-family: 'Chakra Petch', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* Top Announcement Bar */
-    .top-bar {
-      background: linear-gradient(90deg, rgba(255,85,0,0.18), rgba(0,240,255,0.18));
-      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
-      text-align: center;
-      padding: 0.55rem 1rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-    }
-
-    .top-bar span {
-      color: var(--neon-cyan);
-    }
-
-    /* Header & Custom FC Neon Logo */
     header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
       z-index: 100;
-      background-color: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+    .brand-logo {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .fc-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 11px;
-      background: var(--bg-navy);
-      padding: 2px;
-      background-image: linear-gradient(135deg, var(--neon-orange), var(--neon-cyan));
-      box-shadow: -3px 0 12px rgba(255, 85, 0, 0.35), 3px 0 12px rgba(0, 240, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .fc-badge-inner {
-      width: 100%;
-      height: 100%;
-      background: var(--bg-navy);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-title {
+      gap: 0.75rem;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
-      line-height: 1;
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      letter-spacing: 0.14em;
+      font-size: 1.4rem;
       text-transform: uppercase;
-      display: block;
-      margin-top: 2px;
+      letter-spacing: 1px;
     }
 
-    nav.nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
+    .brand-badge {
+      background: linear-gradient(135deg, var(--neon-orange), var(--neon-cyan));
+      padding: 2px;
+      border-radius: 8px;
     }
-
-    nav.nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    nav.nav-links a:hover {
-      color: var(--neon-cyan);
-    }
-
-    .cart-btn {
-      background: transparent;
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 0.55rem 1.1rem;
+    .brand-badge-inner {
+      background: var(--bg-matte);
+      padding: 0.25rem 0.6rem;
       border-radius: 6px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
+      color: var(--neon-cyan);
+    }
+    .brand-badge-inner span { color: var(--neon-orange); }
+
+    .cart-trigger {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
       cursor: pointer;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
       transition: all 0.2s ease;
     }
 
-    .cart-btn:hover {
-      background: var(--neon-cyan);
-      color: var(--bg-matte);
+    .cart-trigger:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
     }
 
-    .cart-count {
-      background: var(--neon-orange);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    /* Section 1: Hero Banner */
     .hero {
-      position: relative;
-      background:
-        radial-gradient(circle at 18% 30%, rgba(255, 85, 0, 0.14), transparent 45%),
-        radial-gradient(circle at 82% 70%, rgba(0, 240, 255, 0.16), transparent 48%),
-        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-matte) 100%);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 5.5rem 1.5rem 5rem;
       text-align: center;
-    }
-
-    .hero-inner {
-      max-width: 860px;
+      padding: 4rem 1.5rem 3rem;
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    .hero-kicker {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 85, 0, 0.5);
-      background: rgba(255, 85, 0, 0.1);
-      color: var(--neon-orange);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
     .hero h1 {
-      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2.8rem;
       font-weight: 700;
-      line-height: 1.05;
-      margin-bottom: 1.25rem;
-      color: #FFFFFF;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      line-height: 1.2;
     }
-
     .hero h1 span {
       background: linear-gradient(90deg, var(--neon-orange), var(--neon-cyan));
       -webkit-background-clip: text;
@@ -227,1015 +108,80 @@ l<!DOCTYPE html>
     }
 
     .hero p {
-      font-size: clamp(1.05rem, 2vw, 1.22rem);
       color: var(--text-muted);
+      font-size: 1.1rem;
       max-width: 650px;
-      margin: 0 auto 2.25rem;
+      margin: 0 auto 2rem;
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--neon-orange), #ff7700);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.95rem 2.2rem;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 0 22px rgba(255, 85, 0, 0.45);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(255, 85, 0, 0.7);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      background: rgba(0, 240, 255, 0.07);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.95rem 2rem;
-      border-radius: 6px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--neon-cyan);
-      color: var(--bg-matte);
-    }
-
-    /* Section 2: Featured Product Grid */
-    .catalog-section {
-      max-width: 1340px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 1.25rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-      color: #fff;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .case-pill {
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      color: var(--neon-cyan);
-      padding: 0.35rem 0.85rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .product-grid {
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
     .product-card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      overflow: hidden;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      position: relative;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .product-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--neon-cyan);
-      box-shadow: 0 12px 30px rgba(0, 240, 255, 0.14);
     }
 
-    .badge-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.65rem;
-      border-radius: 4px;
-    }
-
-    .badge-limited {
-      background: var(--neon-green);
-      color: #050505;
-    }
-
-    .badge-import {
-      background: var(--neon-orange);
-      color: #FFFFFF;
-    }
-
-    .badge-vice {
-      background: linear-gradient(90deg, var(--vice-pink), var(--neon-cyan));
-      color: #050505;
-    }
-
-    .badge-fav {
-      background: #00D2FF;
-      color: #050505;
-    }
-
-    .badge-best {
-      background: #FFB800;
-      color: #050505;
-    }
-
-    .can-stage {
-      height: 230px;
-      background: radial-gradient(circle at center, #222733 0%, #0D0F13 85%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      position: relative;
-    }
-
-    .can-visual {
-      width: 78px;
-      height: 168px;
-      border-radius: 12px 12px 10px 10px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 6px;
-      box-shadow: 0 14px 25px rgba(0, 0, 0, 0.75), inset 0 0 12px rgba(255, 255, 255, 0.25);
-      border-top: 5px solid #C8CDD5;
-      border-bottom: 5px solid #AEB5BF;
-      text-align: center;
+    .badge {
+      align-self: flex-start;
       font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-    }
-
-    .can-visual .claw {
-      font-size: 2.2rem;
-      line-height: 1;
-      letter-spacing: -2px;
-    }
-
-    .can-visual .can-label {
-      font-size: 0.62rem;
-      line-height: 1.15;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* Distinct Can Colorways */
-    .can-lando {
-      background: linear-gradient(145deg, #D8F015 0%, #9EB800 100%);
-      color: #111;
-      box-shadow: 0 0 24px rgba(216, 240, 21, 0.28);
-    }
-
-    .can-viking {
-      background: linear-gradient(160deg, #9C1F5E 0%, #E6EEF5 55%, #1E90FF 100%);
-      color: #111;
-      box-shadow: 0 0 24px rgba(156, 31, 94, 0.32);
-    }
-
-    .can-vice {
-      background: linear-gradient(160deg, #25D6C8 0%, #1CA39E 70%, #FF2A85 100%);
-      color: #091518;
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.3);
-    }
-
-    .can-aussie {
-      background: linear-gradient(160deg, #17A2B8 0%, #F4D03F 100%);
-      color: #0D1B2A;
-      box-shadow: 0 0 24px rgba(244, 208, 63, 0.25);
-    }
-
-    .can-mango {
-      background: linear-gradient(160deg, #00A8E8 0%, #FF7B00 100%);
-      color: #111;
-      box-shadow: 0 0 24px rgba(255, 123, 0, 0.3);
-    }
-
-    .card-body {
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .pack-spec {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--neon-cyan);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.35rem;
     }
+    .badge-limited { background: rgba(255, 85, 0, 0.15); color: var(--neon-orange); border: 1px solid var(--neon-orange); }
+    .badge-import { background: rgba(0, 240, 255, 0.15); color: var(--neon-cyan); border: 1px solid var(--neon-cyan); }
+    .badge-zerosugar { background: rgba(57, 255, 20, 0.15); color: #39FF14; border: 1px solid #39FF14; }
 
     .product-title {
-      font-size: 1.2rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: #FFFFFF;
       margin-bottom: 0.5rem;
-      line-height: 1.25;
     }
 
-    .product-desc {
-      font-size: 0.86rem;
+    .product-spec {
       color: var(--text-muted);
+      font-size: 0.85rem;
       margin-bottom: 1rem;
-      flex-grow: 1;
     }
 
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .meta-tags span {
-      font-size: 0.7rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: #CBD2DC;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .price {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .price small {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .add-btn {
-      background: var(--neon-cyan);
-      color: var(--bg-matte);
-      border: none;
-      border-radius: 6px;
-      padding: 0.6rem 1rem;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-
-    .add-btn:hover {
-      background: #66F7FF;
-      transform: scale(1.03);
-    }
-
-    /* Section 3: Value Proposition Banner */
-    .value-strip {
-      background: var(--bg-charcoal);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 4rem 1.5rem;
-    }
-
-    .value-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .value-card {
-      background: var(--bg-matte);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--neon-orange);
-      border-radius: 10px;
-      padding: 1.75rem;
-    }
-
-    .value-card:nth-child(2) {
-      border-left-color: var(--neon-cyan);
-    }
-
-    .value-card h3 {
-      font-size: 1.2rem;
-      color: #FFFFFF;
-      margin-bottom: 0.5rem;
-    }
-
-    .value-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* FAQ Accordion */
-    .faq-section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    .faq-section h2 {
-      text-align: center;
-      font-size: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    details {
-      background: var(--bg-charcoal);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      margin-bottom: 0.85rem;
-      padding: 1.1rem 1.35rem;
-    }
-
-    details[open] {
-      border-color: var(--neon-cyan);
-    }
-
-    summary {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #FFFFFF;
-    }
-
-    summary::after {
-      content: "+";
-      color: var(--neon-cyan);
+    .product-price {
       font-size: 1.3rem;
-    }
-
-    details[open] summary::after {
-      content: "−";
-      color: var(--neon-orange);
-    }
-
-    details p {
-      margin-top: 0.85rem;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* Section 4: Footer & Compliance */
-    footer {
-      background: #060709;
-      border-top: 1px solid var(--border-subtle);
-      padding: 3.5rem 1.5rem 2.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .compliance-box {
-      background: rgba(255, 85, 0, 0.08);
-      border: 1px solid rgba(255, 85, 0, 0.35);
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2rem;
-      color: #E2E8F0;
-    }
-
-    .compliance-box strong {
-      color: var(--neon-orange);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .footer-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Slide-Out Cart Drawer */
-    .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: -400px;
-      width: 100%;
-      max-width: 380px;
-      height: 100vh;
-      background: var(--bg-charcoal);
-      border-left: 1px solid var(--neon-cyan);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.28s ease;
-      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.85);
-    }
-
-    .cart-drawer.open {
-      right: 0;
-    }
-
-    .cart-header {
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .close-cart {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .cart-items {
-      flex-grow: 1;
-      overflow-y: auto;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.9rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .cart-footer {
-      padding: 1.25rem 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-      background: var(--bg-matte);
-    }
-
-    .cart-total-row {
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: #fff;
+      color: var(--text-main);
+      margin-bottom: 1rem;
     }
 
-    .cart-note {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 0.9rem;
-    }
-
-    .checkout-error {
-      color: var(--neon-orange);
-      font-size: 0.8rem;
-      margin-bottom: 0.75rem;
-      display: none;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Top Bar -->
-  <div class="top-bar">
-    FULL <span>12-CAN CASES</span> ONLY • REINFORCED 6.6KG CRUSH-PROOF UK COURIER SHIPPING
-  </div>
-
-  <!-- Navigation Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand-lockup">
-        <div class="fc-badge" aria-hidden="true">
-          <div class="fc-badge-inner">
-            <!-- Inline Neon FC Monogram -->
-            <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 14H34V21H22V28H31V35H22V50H14V14Z" stroke="#00F0FF" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M48 25C44.5 21.5 38.5 21.5 35 25C31.5 28.5 31.5 35.5 35 39C38.5 42.5 44.5 42.5 48 39" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M46 16C46 13 49 12 49 9M51 18C51 15 54 14 54 11" stroke="#FF5500" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-        <div>
-          <span class="brand-title">FRIDGE CIGS</span>
-          <span class="brand-sub">UK 12-Pack Case Vault</span>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#cases">12-Pack Cases</a>
-        <a href="#why-cases">Shipping &amp; Specs</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <button class="cart-btn" id="openCartBtn">
-        CRATE <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- 1. Hero Banner -->
-  <section class="hero">
-    <div class="hero-inner">
-      <span class="hero-kicker">Independent UK Drops • Sold By The Full Case</span>
-      <h1>YOUR FRIDGE, <span>FULLY STOCKED</span></h1>
-      <p>
-        Independent UK importer of rare, limited edition, and hard-to-find 12-pack Monster Energy cases. Zero single-can hunting—every drop ships as a sealed 12-can crate straight to your door.
-      </p>
-      <div class="hero-actions">
-        <a href="#cases" class="btn-primary">Shop 12-Pack Cases</a>
-        <a href="#why-cases" class="btn-secondary">How We Ship</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Featured Product Grid (5 Core Listings) -->
-  <main class="catalog-section" id="cases">
-    <div class="section-header">
-      <div>
-        <h2>Current Fridge Rotation</h2>
-        <p>Five curated flavours stocked in full 12-can cases ready for tracked UK dispatch.</p>
-      </div>
-      <span class="case-pill">12 × 500ml Cans Per Case (6.6 kg)</span>
-    </div>
-
-    <div class="product-grid">
-      <!-- 1. Lando Norris Edition -->
-      <article class="product-card">
-        <span class="badge-tag badge-limited">Limited Edition</span>
-        <div class="can-stage">
-          <div class="can-visual can-lando">
-            <span class="can-label">LN4</span>
-            <span class="claw">|||</span>
-            <span class="can-label">Lando<br>Norris</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="pack-spec">12 × 500ml Case • 6.6 kg</div>
-          <h3 class="product-title">Monster Energy Lando Norris Edition</h3>
-          <p class="product-desc">
-            Crisp citrus &amp; melon-forward zero-sugar blend wrapped in signature LN4 motorsport livery. Built for speed and stocked for collectors.
-          </p>
-          <div class="meta-tags">
-            <span>Zero Sugar</span>
-            <span>LN4 Livery</span>
-            <span>160mg Caffeine/Can</span>
-          </div>
-          <div class="card-footer">
-            <div class="price">£34.99 <small>£2.92 / can</small></div>
-            <button class="add-btn" onclick="addToCart('cb618710-51f1-48ca-9834-9aef758a0ed9', 'ca3a54f8-9742-4d27-9d3d-75a6b7096bdf', 'Lando Norris Edition (12-Pack)', 34.99)">Add Case</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. Viking Berry -->
-      <article class="product-card">
-        <span class="badge-tag badge-import">Rare Import</span>
-        <div class="can-stage">
-          <div class="can-visual can-viking">
-            <span class="can-label">Juice</span>
-            <span class="claw">|||</span>
-            <span class="can-label">Viking<br>Berry</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="pack-spec">12 × 500ml Case • 6.6 kg</div>
-          <h3 class="product-title">Monster Energy Viking Berry</h3>
-          <p class="product-desc">
-            Punchy Scandinavian fusion of tart lingonberry, blackcurrant, and wild blackberry with Norse can art you won't find in UK corner shops.
-          </p>
-          <div class="meta-tags">
-            <span>Nordic Import</span>
-            <span>Norse Art</span>
-            <span>Full 12-Case</span>
-          </div>
-          <div class="card-footer">
-            <div class="price">£38.99 <small>£3.25 / can</small></div>
-            <button class="add-btn" onclick="addToCart('80cd472c-e0ad-4c75-9ebf-06a5b81f58de', 'd89737f0-4928-4eb9-9ec3-bb81382367fe', 'Viking Berry (12-Pack)', 38.99)">Add Case</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. Ultra Vice Guava -->
-      <article class="product-card">
-        <span class="badge-tag badge-vice">Zero Sugar Import</span>
-        <div class="can-stage">
-          <div class="can-visual can-vice">
-            <span class="can-label">Ultra</span>
-            <span class="claw">|||</span>
-            <span class="can-label">Vice<br>Guava</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="pack-spec">12 × 500ml Case • 6.6 kg</div>
-          <h3 class="product-title">Monster Ultra Vice Guava</h3>
-          <p class="product-desc">
-            Smooth tropical pink guava with a crisp zero-sugar finish, wrapped in retro Miami Vice teal and neon pink artwork.
-          </p>
-          <div class="meta-tags">
-            <span>US Import</span>
-            <span>Zero Sugar</span>
-            <span>Miami Retro Art</span>
-          </div>
-          <div class="card-footer">
-            <div class="price">£36.99 <small>£3.08 / can</small></div>
-            <button class="add-btn" onclick="addToCart('c078733e-609d-4d34-9a7d-4a9b5e8796ff', 'dc967b01-29dd-4e7c-b35a-cdf6597b9e31', 'Ultra Vice Guava (12-Pack)', 36.99)">Add Case</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. Aussie Lemonade -->
-      <article class="product-card">
-        <span class="badge-tag badge-fav">Fan Favourite</span>
-        <div class="can-stage">
-          <div class="can-visual can-aussie">
-            <span class="can-label">Juiced</span>
-            <span class="claw">|||</span>
-            <span class="can-label">Aussie<br>Lemonade</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="pack-spec">12 × 500ml Case • 6.6 kg</div>
-          <h3 class="product-title">Monster Juice Aussie Lemonade</h3>
-          <p class="product-desc">
-            Sharp, zesty, tart citrus lemonade with real fruit juice and a full-throttle Monster kick for long sessions and top-shelf fridge rotation.
-          </p>
-          <div class="meta-tags">
-            <span>Real Fruit Juice</span>
-            <span>160mg Caffeine/Can</span>
-            <span>Full 12-Case</span>
-          </div>
-          <div class="card-footer">
-            <div class="price">£32.99 <small>£2.75 / can</small></div>
-            <button class="add-btn" onclick="addToCart('2dc5e92d-efb5-4c68-b629-6b0d2ed9e264', '7d8737ba-f0cc-49b8-81a0-7a5a318fbcdf', 'Aussie Lemonade (12-Pack)', 32.99)">Add Case</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5. Mango Loco -->
-      <article class="product-card">
-        <span class="badge-tag badge-best">Best Seller</span>
-        <div class="can-stage">
-          <div class="can-visual can-mango">
-            <span class="can-label">Juiced</span>
-            <span class="claw">|||</span>
-            <span class="can-label">Mango<br>Loco</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="pack-spec">12 × 500ml Case • 6.6 kg</div>
-          <h3 class="product-title">Monster Juice Mango Loco</h3>
-          <p class="product-desc">
-            The undisputed heavyweight of the Juiced lineup. Exotic tropical fruit juices blended with a bold mango punch so you never run dry mid-week.
-          </p>
-          <div class="meta-tags">
-            <span>Tropical Fruit Blend</span>
-            <span>160mg Caffeine/Can</span>
-            <span>Full 12-Case</span>
-          </div>
-          <div class="card-footer">
-            <div class="price">£31.99 <small>£2.67 / can</small></div>
-            <button class="add-btn" onclick="addToCart('eae9e74a-8408-45c2-b97b-e84c29e683a9', '70b9d203-a5b0-448d-9592-688fa1d45866', 'Mango Loco (12-Pack)', 31.99)">Add Case</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </main>
-
-  <!-- 3. Value Proposition Banner -->
-  <section class="value-strip" id="why-cases">
-    <div class="value-grid">
-      <div class="value-card">
-        <h3>Full 12-Pack Cases Only</h3>
-        <p>Every order ships as a complete 12-can case (6.6 kg gross weight)—ideal for stocking your fridge, desk setup, or collector shelf.</p>
-      </div>
-      <div class="value-card">
-        <h3>Heavy-Duty Crush-Proof Shipping</h3>
-        <p>Packed inside reinforced double-walled UK courier cartons engineered to prevent transit dents and split trays.</p>
-      </div>
-      <div class="value-card">
-        <h3>Rare &amp; Imported Drops</h3>
-        <p>Exclusive Nordic, US, and limited motorsport releases held in UK stock for fast tracked dispatch without import delays.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick FAQ -->
-  <section class="faq-section" id="faq">
-    <h2>Store &amp; Delivery Intel</h2>
-    <details open>
-      <summary>Can I buy single cans or mix flavours?</summary>
-      <p>Fridge Cigs specializes exclusively in full, sealed 12-pack cases of each flavour so your fridge stays stocked and cases arrive undamaged.</p>
-    </details>
-    <details>
-      <summary>How are 6.6 kg cases packaged for UK delivery?</summary>
-      <p>Each 12-can case is over-boxed in a heavy-duty, double-walled shipping carton with internal padding and dispatched via tracked UK courier.</p>
-    </details>
-    <details>
-      <summary>Are imported cans in stock in the UK?</summary>
-      <p>Yes. All listed cases—including Viking Berry, Ultra Vice Guava, and Lando Norris Edition—are physically held in UK inventory ready to ship.</p>
-    </details>
-  </section>
-
-  <!-- 4. Footer & Compliance -->
-  <footer>
-    <div class="footer-inner">
-      <div class="compliance-box">
-        <p style="margin-bottom: 0.5rem;">
-          <strong>UK High Caffeine &amp; Age Advisory (16+):</strong> High caffeine content (160mg per 500ml can / 32mg per 100ml). Not recommended for children under 16, pregnant or breastfeeding women, or people sensitive to caffeine. Consume responsibly.
-        </p>
-        <p>
-          <strong>Independent Reseller Disclaimer:</strong> Fridge Cigs is an independent UK online reseller and is not affiliated with, endorsed by, or sponsored by Monster Energy Company. All trademarks and product artwork belong to their respective owners.
-        </p>
-      </div>
-      <div class="footer-bottom">
-        <div>&copy; 2026 Fridge Cigs UK. All rights reserved.</div>
-        <div>Tracked UK Courier Dispatch • 12-Pack Cases Only</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Slide-Out Crate / Cart Drawer -->
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Crate">
-    <div class="cart-header">
-      <h3 style="color: var(--neon-cyan);">Your Fridge Crate</h3>
-      <button class="close-cart" id="closeCartBtn" aria-label="Close Cart">&times;</button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <p style="color: var(--text-muted);">Your crate is empty. Add a 12-pack case to stock up.</p>
-    </div>
-    <div class="cart-footer">
-      <div class="cart-total-row">
-        <span>Total (<span id="totalWeight">0.0</span> kg)</span>
-        <span id="cartTotal">£0.00</span>
-      </div>
-      <p class="cart-note">UK courier shipping calculated at checkout.</p>
-      <p class="checkout-error" id="checkoutError" role="alert"></p>
-      <button class="btn-primary" id="checkoutBtn" style="width: 100%;">
-        Proceed to Checkout
-      </button>
-    </div>
-  </aside>
-
-  <script>
-    // Wix Headless Store & OAuth Credentials for Fridge Cigs UK
-    const WIX_API_BASE = 'https://www.wixapis.com';
-    const WIX_CLIENT_ID = '5bf11752-7c37-4e83-9f13-0b6d3add20c8';
-    const WIX_STORES_APP_ID = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
-    const STORAGE_KEY = `wix-visitor-${WIX_CLIENT_ID}`;
-
-    const cart = [];
-    const cartDrawer = document.getElementById('cartDrawer');
-    const openCartBtn = document.getElementById('openCartBtn');
-    const closeCartBtn = document.getElementById('closeCartBtn');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    const checkoutErrorEl = document.getElementById('checkoutError');
-    const cartItemsEl = document.getElementById('cartItems');
-    const cartCountEl = document.getElementById('cartCount');
-    const cartTotalEl = document.getElementById('cartTotal');
-    const totalWeightEl = document.getElementById('totalWeight');
-
-    openCartBtn.addEventListener('click', () => cartDrawer.classList.add('open'));
-    closeCartBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
-    checkoutBtn.addEventListener('click', handleCheckout);
-
-    // Mint or reuse an anonymous Wix visitor token (ties the visitor's cart to their session)
-    async function getVisitorToken() {
-      try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (cached && cached.expiresAt - 60000 > Date.now()) {
-          return cached.accessToken;
-        }
-        if (cached && cached.refreshToken) {
-          const refreshRes = await fetch(`${WIX_API_BASE}/oauth2/token`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              clientId: WIX_CLIENT_ID,
-              grantType: 'refresh_token',
-              refreshToken: cached.refreshToken
-            })
-          });
-          if (refreshRes.ok) {
-            const data = await refreshRes.json();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              accessToken: data.access_token,
-              refreshToken: data.refresh_token,
-              expiresAt: Date.now() + data.expires_in * 1000
-            }));
-            return data.access_token;
-          }
-        }
-      } catch (_) {}
-
-      const res = await fetch(`${WIX_API_BASE}/oauth2/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ clientId: WIX_CLIENT_ID, grantType: 'anonymous' })
-      });
-      if (!res.ok) throw new Error('Could not initialize Wix visitor session.');
-      const data = await res.json();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          accessToken: data.access_token,
-          refreshToken: data.refresh_token,
-          expiresAt: Date.now() + data.expires_in * 1000
-        }));
-      } catch (_) {}
-      return data.access_token;
-    }
-
-    function addToCart(productId, variantId, name, price) {
-      const existing = cart.find(item => item.productId === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ productId, variantId, name, price, qty: 1 });
-      }
-      renderCart();
-      cartDrawer.classList.add('open');
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      renderCart();
-    }
-
-    function renderCart() {
-      checkoutErrorEl.style.display = 'none';
-      const totalCases = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      cartCountEl.textContent = totalCases;
-      cartTotalEl.textContent = `£${totalPrice.toFixed(2)}`;
-      totalWeightEl.textContent = (totalCases * 6.6).toFixed(1);
-
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = '<p style="color: var(--text-muted);">Your crate is empty. Add a 12-pack case to stock up.</p>';
-        return;
-      }
-
-      cartItemsEl.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight: 600; color: #fff; font-size: 0.92rem;">${item.name}</div>
-            <div style="color: var(--text-muted); font-size: 0.8rem;">Qty: ${item.qty} × £${item.price.toFixed(2)} (${(item.qty * 6.6).toFixed(1)} kg)</div>
-          </div>
-          <button onclick="removeFromCart(${idx})" style="background:none; border:none; color: var(--neon-orange); cursor:pointer; font-weight:700;">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    async function handleCheckout() {
-      if (cart.length === 0) {
-        checkoutErrorEl.textContent = 'Your fridge crate is empty. Add at least one 12-pack case before checking out.';
-        checkoutErrorEl.style.display = 'block';
-        return;
-      }
-
-      checkoutBtn.disabled = true;
-      checkoutBtn.textContent = 'Starting Wix Checkout...';
-      checkoutErrorEl.style.display = 'none';
-
-      try {
-        const token = await getVisitorToken();
-
-        // 1. Clear any existing visitor cart items so the checkout matches the crate
-        const currentCartRes = await fetch(`${WIX_API_BASE}/ecom/v2/carts/current`, {
-          method: 'GET',
-          headers: { Authorization: token }
-        });
-        if (currentCartRes.ok) {
-          const currentData = await currentCartRes.json();
-          const oldLineIds = (currentData.cart?.lineItems || []).map(li => li.id);
-          if (oldLineIds.length) {
-            await fetch(`${WIX_API_BASE}/ecom/v2/carts/current/remove-line-items`, {
-              method: 'POST',
-              headers: { Authorization: token, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ lineItemIds: oldLineIds })
-            });
-          }
-        }
-
-        // 2. Add the selected 12-pack cases to the Wix eCom Cart
-        const addRes = await fetch(`${WIX_API_BASE}/ecom/v2/carts/current/add-line-items`, {
-          method: 'POST',
-          headers: { Authorization: token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            catalogItems: cart.map(item => ({
-              quantity: item.qty,
-              catalogReference: {
-                appId: WIX_STORES_APP_ID,
-                catalogItemId: item.productId,
-                options: { variantId: item.variantId }
-              }
-            }))
-          })
-        });
-        if (!addRes.ok) {
-          const err = await addRes.json().catch(() => ({}));
-          throw new Error(err.message || 'Unable to sync crate with Wix Cart.');
-        }
-        const addData = await addRes.json();
-        const checkoutId = addData.cart?.id;
-        if (!checkoutId) throw new Error('No checkout ID returned from Wix.');
-
-        // 3. Generate the Wix-hosted checkout redirect session URL
-        const origin = window.location.origin.startsWith('http') ? window.location.origin : '';
-        const redirectRes = await fetch(`${WIX_API_BASE}/headless/v1/redirect-session`, {
-          method: 'POST',
-          headers: { Authorization: token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ecomCheckout: { checkoutId },
-            callbacks: origin ? { postFlowUrl: `${origin}/`, thankYouPageUrl: `${origin}/` } : {}
-          })
-        });
-        if (!redirectRes.ok) {
-          const err = await redirectRes.json().catch(() => ({}));
-          throw new Error(err.message || 'Could not start Wix Checkout session.');
-        }
-        const redirectData = await redirectRes.json();
-        const checkoutUrl = redirectData.redirectSession?.fullUrl;
-        if (!checkoutUrl) throw new Error('No checkout redirect URL returned.');
-
-        // 4. Redirect to live Wix Checkout
-        window.location.href = checkoutUrl;
-      } catch (err) {
-        checkoutErrorEl.textContent = err.message || 'Checkout failed. Please try again.';
-        checkoutErrorEl.style.display = 'block';
-        checkoutBtn.disabled = false;
-        checkoutBtn.textContent = 'Proceed to Checkout';
-      }
-    }
-  </script>
-</body>
-</html>
+    .btn-primary {
+      background: linear-gradient(90deg, var(--neon-orange), #FF7700);
+      border: none;
+      color: #FFF;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s ea
