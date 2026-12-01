@@ -1021,7 +1021,7 @@
         <span>Total (<span id="totalWeight">0.0</span> kg)</span>
         <span id="cartTotal">£0.00</span>
       </div>
-      <button class="btn-primary" style="width: 100%;" onclick="alert('Checkout ready — connect to your payment processor or Wix Store checkout.')">
+      <button class="btn-primary" id="checkoutBtn" style="width: 100%;">
         Proceed to Checkout
       </button>
     </div>
@@ -1032,6 +1032,7 @@
     const cartDrawer = document.getElementById('cartDrawer');
     const openCartBtn = document.getElementById('openCartBtn');
     const closeCartBtn = document.getElementById('closeCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
     const cartItemsEl = document.getElementById('cartItems');
     const cartCountEl = document.getElementById('cartCount');
     const cartTotalEl = document.getElementById('cartTotal');
@@ -1039,6 +1040,7 @@
 
     openCartBtn.addEventListener('click', () => cartDrawer.classList.add('open'));
     closeCartBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
+    checkoutBtn.addEventListener('click', handleCheckout);
 
     function addToCart(name, price) {
       const existing = cart.find(item => item.name === name);
@@ -1077,6 +1079,23 @@
           <button onclick="removeFromCart(${idx})" style="background:none; border:none; color: var(--neon-orange); cursor:pointer; font-weight:700;">Remove</button>
         </div>
       `).join('');
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) {
+        alert('Your fridge crate is empty. Add at least one 12-pack case before checking out.');
+        return;
+      }
+
+      const totalCases = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2);
+      const totalWeight = (totalCases * 6.6).toFixed(1);
+      const summary = cart.map(item => `• ${item.qty}× ${item.name} (£${(item.price * item.qty).toFixed(2)})`).join('\n');
+
+      // Replace this block with your Stripe Payment Link / Wix Headless checkout redirect
+      alert(
+        `Order Summary:\n${summary}\n\nTotal Weight: ${totalWeight} kg\nTotal: £${totalPrice}\n\nReady to connect to Stripe or Wix Checkout.`
+      );
     }
   </script>
 </body>
