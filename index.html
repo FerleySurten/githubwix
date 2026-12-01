@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+l<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -255,12 +255,17 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 0 22px rgba(255, 85, 0, 0.45);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 0 30px rgba(255, 85, 0, 0.7);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -742,8 +747,21 @@
       font-family: 'Chakra Petch', sans-serif;
       font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 0.35rem;
       color: #fff;
+    }
+
+    .cart-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .checkout-error {
+      color: var(--neon-orange);
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+      display: none;
     }
   </style>
 </head>
@@ -835,7 +853,7 @@
           </div>
           <div class="card-footer">
             <div class="price">£34.99 <small>£2.92 / can</small></div>
-            <button class="add-btn" onclick="addToCart('Lando Norris Edition (12-Pack)', 34.99)">Add Case</button>
+            <button class="add-btn" onclick="addToCart('cb618710-51f1-48ca-9834-9aef758a0ed9', 'ca3a54f8-9742-4d27-9d3d-75a6b7096bdf', 'Lando Norris Edition (12-Pack)', 34.99)">Add Case</button>
           </div>
         </div>
       </article>
@@ -863,7 +881,7 @@
           </div>
           <div class="card-footer">
             <div class="price">£38.99 <small>£3.25 / can</small></div>
-            <button class="add-btn" onclick="addToCart('Viking Berry (12-Pack)', 38.99)">Add Case</button>
+            <button class="add-btn" onclick="addToCart('80cd472c-e0ad-4c75-9ebf-06a5b81f58de', 'd89737f0-4928-4eb9-9ec3-bb81382367fe', 'Viking Berry (12-Pack)', 38.99)">Add Case</button>
           </div>
         </div>
       </article>
@@ -891,7 +909,7 @@
           </div>
           <div class="card-footer">
             <div class="price">£36.99 <small>£3.08 / can</small></div>
-            <button class="add-btn" onclick="addToCart('Ultra Vice Guava (12-Pack)', 36.99)">Add Case</button>
+            <button class="add-btn" onclick="addToCart('c078733e-609d-4d34-9a7d-4a9b5e8796ff', 'dc967b01-29dd-4e7c-b35a-cdf6597b9e31', 'Ultra Vice Guava (12-Pack)', 36.99)">Add Case</button>
           </div>
         </div>
       </article>
@@ -919,7 +937,7 @@
           </div>
           <div class="card-footer">
             <div class="price">£32.99 <small>£2.75 / can</small></div>
-            <button class="add-btn" onclick="addToCart('Aussie Lemonade (12-Pack)', 32.99)">Add Case</button>
+            <button class="add-btn" onclick="addToCart('2dc5e92d-efb5-4c68-b629-6b0d2ed9e264', '7d8737ba-f0cc-49b8-81a0-7a5a318fbcdf', 'Aussie Lemonade (12-Pack)', 32.99)">Add Case</button>
           </div>
         </div>
       </article>
@@ -947,7 +965,7 @@
           </div>
           <div class="card-footer">
             <div class="price">£31.99 <small>£2.67 / can</small></div>
-            <button class="add-btn" onclick="addToCart('Mango Loco (12-Pack)', 31.99)">Add Case</button>
+            <button class="add-btn" onclick="addToCart('eae9e74a-8408-45c2-b97b-e84c29e683a9', '70b9d203-a5b0-448d-9592-688fa1d45866', 'Mango Loco (12-Pack)', 31.99)">Add Case</button>
           </div>
         </div>
       </article>
@@ -1021,6 +1039,8 @@
         <span>Total (<span id="totalWeight">0.0</span> kg)</span>
         <span id="cartTotal">£0.00</span>
       </div>
+      <p class="cart-note">UK courier shipping calculated at checkout.</p>
+      <p class="checkout-error" id="checkoutError" role="alert"></p>
       <button class="btn-primary" id="checkoutBtn" style="width: 100%;">
         Proceed to Checkout
       </button>
@@ -1028,11 +1048,18 @@
   </aside>
 
   <script>
+    // Wix Headless Store & OAuth Credentials for Fridge Cigs UK
+    const WIX_API_BASE = 'https://www.wixapis.com';
+    const WIX_CLIENT_ID = '5bf11752-7c37-4e83-9f13-0b6d3add20c8';
+    const WIX_STORES_APP_ID = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
+    const STORAGE_KEY = `wix-visitor-${WIX_CLIENT_ID}`;
+
     const cart = [];
     const cartDrawer = document.getElementById('cartDrawer');
     const openCartBtn = document.getElementById('openCartBtn');
     const closeCartBtn = document.getElementById('closeCartBtn');
     const checkoutBtn = document.getElementById('checkoutBtn');
+    const checkoutErrorEl = document.getElementById('checkoutError');
     const cartItemsEl = document.getElementById('cartItems');
     const cartCountEl = document.getElementById('cartCount');
     const cartTotalEl = document.getElementById('cartTotal');
@@ -1042,12 +1069,58 @@
     closeCartBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
     checkoutBtn.addEventListener('click', handleCheckout);
 
-    function addToCart(name, price) {
-      const existing = cart.find(item => item.name === name);
+    // Mint or reuse an anonymous Wix visitor token (ties the visitor's cart to their session)
+    async function getVisitorToken() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (cached && cached.expiresAt - 60000 > Date.now()) {
+          return cached.accessToken;
+        }
+        if (cached && cached.refreshToken) {
+          const refreshRes = await fetch(`${WIX_API_BASE}/oauth2/token`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              clientId: WIX_CLIENT_ID,
+              grantType: 'refresh_token',
+              refreshToken: cached.refreshToken
+            })
+          });
+          if (refreshRes.ok) {
+            const data = await refreshRes.json();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              accessToken: data.access_token,
+              refreshToken: data.refresh_token,
+              expiresAt: Date.now() + data.expires_in * 1000
+            }));
+            return data.access_token;
+          }
+        }
+      } catch (_) {}
+
+      const res = await fetch(`${WIX_API_BASE}/oauth2/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clientId: WIX_CLIENT_ID, grantType: 'anonymous' })
+      });
+      if (!res.ok) throw new Error('Could not initialize Wix visitor session.');
+      const data = await res.json();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          accessToken: data.access_token,
+          refreshToken: data.refresh_token,
+          expiresAt: Date.now() + data.expires_in * 1000
+        }));
+      } catch (_) {}
+      return data.access_token;
+    }
+
+    function addToCart(productId, variantId, name, price) {
+      const existing = cart.find(item => item.productId === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ name, price, qty: 1 });
+        cart.push({ productId, variantId, name, price, qty: 1 });
       }
       renderCart();
       cartDrawer.classList.add('open');
@@ -1059,6 +1132,7 @@
     }
 
     function renderCart() {
+      checkoutErrorEl.style.display = 'none';
       const totalCases = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       cartCountEl.textContent = totalCases;
@@ -1081,21 +1155,86 @@
       `).join('');
     }
 
-    function handleCheckout() {
+    async function handleCheckout() {
       if (cart.length === 0) {
-        alert('Your fridge crate is empty. Add at least one 12-pack case before checking out.');
+        checkoutErrorEl.textContent = 'Your fridge crate is empty. Add at least one 12-pack case before checking out.';
+        checkoutErrorEl.style.display = 'block';
         return;
       }
 
-      const totalCases = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2);
-      const totalWeight = (totalCases * 6.6).toFixed(1);
-      const summary = cart.map(item => `• ${item.qty}× ${item.name} (£${(item.price * item.qty).toFixed(2)})`).join('\n');
+      checkoutBtn.disabled = true;
+      checkoutBtn.textContent = 'Starting Wix Checkout...';
+      checkoutErrorEl.style.display = 'none';
 
-      // Replace this block with your Stripe Payment Link / Wix Headless checkout redirect
-      alert(
-        `Order Summary:\n${summary}\n\nTotal Weight: ${totalWeight} kg\nTotal: £${totalPrice}\n\nReady to connect to Stripe or Wix Checkout.`
-      );
+      try {
+        const token = await getVisitorToken();
+
+        // 1. Clear any existing visitor cart items so the checkout matches the crate
+        const currentCartRes = await fetch(`${WIX_API_BASE}/ecom/v2/carts/current`, {
+          method: 'GET',
+          headers: { Authorization: token }
+        });
+        if (currentCartRes.ok) {
+          const currentData = await currentCartRes.json();
+          const oldLineIds = (currentData.cart?.lineItems || []).map(li => li.id);
+          if (oldLineIds.length) {
+            await fetch(`${WIX_API_BASE}/ecom/v2/carts/current/remove-line-items`, {
+              method: 'POST',
+              headers: { Authorization: token, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ lineItemIds: oldLineIds })
+            });
+          }
+        }
+
+        // 2. Add the selected 12-pack cases to the Wix eCom Cart
+        const addRes = await fetch(`${WIX_API_BASE}/ecom/v2/carts/current/add-line-items`, {
+          method: 'POST',
+          headers: { Authorization: token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            catalogItems: cart.map(item => ({
+              quantity: item.qty,
+              catalogReference: {
+                appId: WIX_STORES_APP_ID,
+                catalogItemId: item.productId,
+                options: { variantId: item.variantId }
+              }
+            }))
+          })
+        });
+        if (!addRes.ok) {
+          const err = await addRes.json().catch(() => ({}));
+          throw new Error(err.message || 'Unable to sync crate with Wix Cart.');
+        }
+        const addData = await addRes.json();
+        const checkoutId = addData.cart?.id;
+        if (!checkoutId) throw new Error('No checkout ID returned from Wix.');
+
+        // 3. Generate the Wix-hosted checkout redirect session URL
+        const origin = window.location.origin.startsWith('http') ? window.location.origin : '';
+        const redirectRes = await fetch(`${WIX_API_BASE}/headless/v1/redirect-session`, {
+          method: 'POST',
+          headers: { Authorization: token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ecomCheckout: { checkoutId },
+            callbacks: origin ? { postFlowUrl: `${origin}/`, thankYouPageUrl: `${origin}/` } : {}
+          })
+        });
+        if (!redirectRes.ok) {
+          const err = await redirectRes.json().catch(() => ({}));
+          throw new Error(err.message || 'Could not start Wix Checkout session.');
+        }
+        const redirectData = await redirectRes.json();
+        const checkoutUrl = redirectData.redirectSession?.fullUrl;
+        if (!checkoutUrl) throw new Error('No checkout redirect URL returned.');
+
+        // 4. Redirect to live Wix Checkout
+        window.location.href = checkoutUrl;
+      } catch (err) {
+        checkoutErrorEl.textContent = err.message || 'Checkout failed. Please try again.';
+        checkoutErrorEl.style.display = 'block';
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = 'Proceed to Checkout';
+      }
     }
   </script>
 </body>
